@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Registry Analytics Engine</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen font-sans p-6">
+
+    <header class="mb-8 max-w-7xl mx-auto border-b border-gray-800 pb-4">
+        <h1 class="text-3xl font-bold text-indigo-400">Uranium Jet University Portal Engine</h1>
+        <p class="text-gray-400 mt-1">Automated Multi-Semester Student Registry Analytics Platform</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl">
+            <h2 class="text-xl font-semibold text-emerald-400 mb-4">Course Failure-Rate Summary Matrix</h2>
+            <table class="w-full text-left text-sm text-gray-300">
+                <thead class="bg-gray-700 text-gray-200 uppercase text-xs">
+                    <tr>
+                        <th class="p-3">Semester</th>
+                        <th class="p-3">Subject</th>
+                        <th class="p-3">Avg Grade</th>
+                        <th class="p-3">Avg Attendance</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700">
+                    {% for course in courses %}
+                    <tr class="hover:bg-gray-700/50">
+                        <td class="p-3 font-medium">{{ course.semester }}</td>
+                        <td class="p-3 text-indigo-300">{{ course.subject }}</td>
+                        <td class="p-3 font-bold">{{ course.exam_grade }}%</td>
+                        <td class="p-3">{{ course.attendance_pct }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl">
+            <h2 class="text-xl font-semibold text-red-400 mb-4">Urgent Academic Risks Log (Top 10)</h2>
+            <table class="w-full text-left text-sm text-gray-300">
+                <thead class="bg-gray-700 text-gray-200 uppercase text-xs">
+                    <tr>
+                        <th class="p-3">Name</th>
+                        <th class="p-3">Subject</th>
+                        <th class="p-3">Grade</th>
+                        <th class="p-3">Attendance</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700">
+                    {% for risk in risks %}
+                    <tr class="hover:bg-gray-700/50">
+                        <td class="p-3 font-medium text-white">{{ risk.student_name }}</td>
+                        <td class="p-3 text-gray-400">{{ risk.subject }}</td>
+                        <td class="p-3 {% if risk.exam_grade < 50 %}text-red-400 font-bold{% endif %}">{{ risk.exam_grade }}</td>
+                        <td class="p-3 {% if risk.attendance_pct < 75.0 %}text-amber-400 font-bold{% endif %}">{{ risk.attendance_pct }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl md:col-span-2">
+            <h2 class="text-xl font-semibold text-indigo-400 mb-4">Departmental Master Grade Grid (Pivot View Preview)</h2>
+            <table class="w-full text-left text-sm text-gray-300">
+                <thead class="bg-gray-700 text-gray-200 uppercase text-xs">
+                    <tr>
+                        {% for header in pivot_headers %}
+                        <th class="p-3">{{ header }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700">
+                    {% for row in pivot_records %}
+                    <tr class="hover:bg-gray-700/50">
+                        <td class="p-3 font-semibold text-white bg-gray-700/20">{{ row[0] }}</td>
+                        <td class="p-3">{{ row[1] }}</td>
+                        <td class="p-3">{{ row[2] }}</td>
+                        <td class="p-3">{{ row[3] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</body>
+</html>
